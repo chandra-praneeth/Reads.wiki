@@ -43,7 +43,7 @@ GET index-alias/_search
 }
 ```
 # Aggregations
- Find unique values of a field and select an id(doc_id) for each bucket/unique value
+ Find unique values of a field and select an id(doc_id) for each bucket/unique value and also sort buckets
 ```JSON
 GET index-alias/_search
 {
@@ -52,13 +52,22 @@ GET index-alias/_search
         "name": {
             "terms":{
                 "field": "field-x",
-                "size": 20
+                "size": 20,
+                "order": {
+                    "min_agg": "asc/desc"
+                }
+
             },
             "aggs":{
                 "agg-name":{
                     "top_hits":{
                         "size": 1,
                         "_source": ["id"]
+                    }
+                },
+                "min_agg": {
+                    "min": {
+                        "field": "id"
                     }
                 }
             }
