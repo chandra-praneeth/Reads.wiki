@@ -146,7 +146,38 @@ GET index_alias/_search
   }
 }
 ```
-
+# Stats bucket and Bucket script aggregation
+Read about [bucket-script-aggregation](https://www.elastic.co/guide/en/elasticsearch/reference/current/search-aggregations-pipeline-bucket-script-aggregation.html)
+```JSON
+GET shakespeare/_search
+{
+  "size": 0,
+  "aggs": {
+    "agg-NAME": {
+      "terms": {
+        "field": "play_name",
+        "size": 10
+      },
+      "aggs": {
+        "stats_bucket":{
+          "stats":{
+            "field": "line_id"  
+          }
+        },
+        "script": {
+          "bucket_script": {
+            "buckets_path": {
+              "min_stats": "stats_bucket.min",
+              "max_stats": "stats_bucket.max"
+            },
+            "script": "params.max_stats - params.min_stats"
+          }
+        }
+      }
+    }
+  }
+}
+```
 
 
 
