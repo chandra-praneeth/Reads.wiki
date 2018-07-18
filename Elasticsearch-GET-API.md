@@ -113,6 +113,39 @@ GET index-alias/_search
    }
 }
 ```
+# Nested Path in Bool query
+Read about [nested-objects](https://www.elastic.co/guide/en/elasticsearch/reference/current/nested.html)
+```JSON
+GET index_alias/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "nested": {
+            "path": "Fruits",
+            "query": {
+              "term": {
+                "Fruits.name.keyword": "Apple"
+              }
+            }
+          }
+        },
+        {
+          "nested": {
+            "path": "Fruits",
+            "query": {
+              "match": {
+                "Fruits.name.keyword": "Orange"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+```
 
 
 
